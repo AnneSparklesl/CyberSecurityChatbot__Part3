@@ -1,0 +1,387 @@
+﻿<Window x:Class="CyberChatbot__Part2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CyberChatbot__Part2"
+        mc:Ignorable="d"
+        Title="CYPHER - Cybersecurity Chatbot"
+        Height="700" Width="950"
+        WindowStartupLocation="CenterScreen"
+        Background="#0d0d0d"
+        Loaded="Window_Loaded">
+
+    <Window.Resources>
+        <!-- button style -->
+        <Style x:Key="CypherButton" TargetType="Button">
+            <Setter Property="FontFamily" Value="Courier New"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="#2d0050"/>
+            <Setter Property="Foreground" Value="#ff66ff"/>
+            <Setter Property="BorderBrush" Value="#cc00ff"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <!-- send button style -->
+        <Style x:Key="SendButton" TargetType="Button">
+            <Setter Property="FontFamily" Value="Courier New"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="#cc00ff"/>
+            <Setter Property="Foreground" Value="#0d0d0d"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <!-- main parent grid -->
+    <Grid>
+
+        <!-- ==================== SCREEN 1 : LOGO SCREEN ==================== -->
+        <Grid x:Name="logo_grid">
+
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#0d0d0d" Offset="0"/>
+                    <GradientStop Color="#1a0033" Offset="1"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <!-- logo image -->
+            <Image Source="/logo.jpg"
+                   Height="160"
+                   Width="160"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Margin="0,0,0,300"/>
+
+            <!-- ascii logo text -->
+            <TextBlock x:Name="txtLogo"
+                       FontFamily="Courier New"
+                       FontSize="11"
+                       Foreground="#cc00ff"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       Margin="0,80,0,120"/>
+
+            <!-- tagline -->
+            <TextBlock Text="[ Keeping You Safe Online, One Tip At A Time ]"
+                       FontFamily="Courier New"
+                       FontSize="13"
+                       Foreground="#ff66ff"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Margin="0,240,0,0"/>
+
+            <!-- launch button -->
+            <Button x:Name="btnStart"
+                    Content="[ LAUNCH CYPHER ]"
+                    Width="220" Height="45"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Margin="0,340,0,0"
+                    FontFamily="Courier New"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Background="#cc00ff"
+                    Foreground="#0d0d0d"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="btnStart_Click"/>
+
+        </Grid>
+
+        <!-- ==================== SCREEN 2 : USERNAME SCREEN ==================== -->
+        <Grid x:Name="username_grid" Visibility="Hidden">
+
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#0d0d0d" Offset="0"/>
+                    <GradientStop Color="#1a0033" Offset="1"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <!-- bot avatar circle -->
+            <Ellipse Width="80" Height="80"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Margin="0,0,0,260">
+                <Ellipse.Fill>
+                    <ImageBrush ImageSource="/logo.jpg"/>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <!-- cypher ai label -->
+            <TextBlock Text="CYPHER AI"
+                       FontFamily="Courier New"
+                       FontSize="22"
+                       Foreground="#cc00ff"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Margin="0,0,0,160"/>
+
+            <!-- question text -->
+            <TextBlock Text="Hello! Before we begin, what is your name?"
+                       FontFamily="Courier New"
+                       FontSize="15"
+                       Foreground="#ffffff"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Margin="0,0,0,80"/>
+
+            <!-- name input -->
+            <TextBox x:Name="txtUsername"
+                     Width="320" Height="42"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     FontFamily="Courier New"
+                     FontSize="14"
+                     Background="#1a0033"
+                     Foreground="#ff66ff"
+                     BorderBrush="#cc00ff"
+                     BorderThickness="2"
+                     CaretBrush="#ff66ff"
+                     Padding="10,8"
+                     KeyDown="txtUsername_KeyDown"/>
+
+            <!-- error message -->
+            <TextBlock x:Name="txtNameError"
+                       Text=""
+                       FontFamily="Courier New"
+                       FontSize="12"
+                       Foreground="#ff0055"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Margin="0,80,0,0"/>
+
+            <!-- submit button -->
+            <Button x:Name="btnSubmit"
+                    Content="[ ENTER ]"
+                    Width="200" Height="42"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Margin="0,160,0,0"
+                    FontFamily="Courier New"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Background="#cc00ff"
+                    Foreground="#0d0d0d"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="btnSubmit_Click"/>
+
+        </Grid>
+
+        <!-- ==================== SCREEN 3 : CHAT SCREEN ==================== -->
+        <Grid x:Name="chat_grid" Visibility="Hidden">
+
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#0d0d0d" Offset="0"/>
+                    <GradientStop Color="#1a0033" Offset="1"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="65"/>
+                <RowDefinition Height="*"/>
+                <!-- Part 3 - increased height slightly to fit the extra buttons -->
+                <RowDefinition Height="55"/>
+                <RowDefinition Height="70"/>
+            </Grid.RowDefinitions>
+
+            <!-- header bar -->
+            <Border Grid.Row="0"
+                    Background="#1a0033"
+                    BorderBrush="#cc00ff"
+                    BorderThickness="0,0,0,1">
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Margin="15,0,0,0">
+
+                    <!-- avatar circle in header -->
+                    <Ellipse Width="40" Height="40" Margin="0,0,12,0">
+                        <Ellipse.Fill>
+                            <ImageBrush ImageSource="/logo.jpg"/>
+                        </Ellipse.Fill>
+                    </Ellipse>
+
+                    <!-- header text -->
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="txtHeader"
+                                   Text="CYPHER AI"
+                                   FontFamily="Courier New"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="#cc00ff"/>
+                        <TextBlock Text="● Online"
+                                   FontFamily="Courier New"
+                                   FontSize="11"
+                                   Foreground="#00ff99"/>
+                    </StackPanel>
+
+                </StackPanel>
+            </Border>
+
+            <!-- chat listview -->
+            <ListView x:Name="lstChat"
+                      Grid.Row="1"
+                      Background="Transparent"
+                      BorderThickness="0"
+                      Padding="10,5,10,5"
+                      ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Padding" Value="0,3,0,3"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListViewItem">
+                                    <ContentPresenter/>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListView.ItemContainerStyle>
+
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- bot message - left side -->
+                            <Border Grid.Column="0"
+                                    Background="#2d0050"
+                                    BorderBrush="#cc00ff"
+                                    BorderThickness="1"
+                                    CornerRadius="0,12,12,12"
+                                    Padding="12,8"
+                                    Margin="0,3,80,3"
+                                    Visibility="{Binding BotVisibility}">
+                                <TextBlock Text="{Binding Message}"
+                                           Foreground="#ff66ff"
+                                           FontFamily="Courier New"
+                                           FontSize="12"
+                                           TextWrapping="Wrap"/>
+                            </Border>
+
+                            <!-- user message - right side -->
+                            <Border Grid.Column="1"
+                                    Background="#4a0080"
+                                    BorderBrush="#ff66ff"
+                                    BorderThickness="1"
+                                    CornerRadius="12,0,12,12"
+                                    Padding="12,8"
+                                    Margin="80,3,0,3"
+                                    Visibility="{Binding UserVisibility}">
+                                <TextBlock Text="{Binding Message}"
+                                           Foreground="#ffffff"
+                                           FontFamily="Courier New"
+                                           FontSize="12"
+                                           TextWrapping="Wrap"/>
+                            </Border>
+
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+
+            </ListView>
+
+            <!-- action buttons row - Part 3 added Task Assistant and Activity Log buttons -->
+            <StackPanel Grid.Row="2"
+                        Orientation="Horizontal"
+                        Margin="10,5,10,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center">
+
+                <!-- random tip button -->
+                <Button x:Name="btnRandomTip"
+                        Content="💡 Random Tip"
+                        Style="{StaticResource CypherButton}"
+                        Margin="0,0,6,0"
+                        Click="btnRandomTip_Click"/>
+
+                <!-- clear chat button -->
+                <Button x:Name="btnClear"
+                        Content="🗑 Clear"
+                        Style="{StaticResource CypherButton}"
+                        Margin="0,0,6,0"
+                        Click="btnClear_Click"/>
+
+                <!-- menu button -->
+                <Button x:Name="btnMenu"
+                        Content="📋 Menu"
+                        Style="{StaticResource CypherButton}"
+                        Margin="0,0,6,0"
+                        Click="btnMenu_Click"/>
+
+                <!-- Part 3 - task assistant button - opens the TaskWindow -->
+                <Button x:Name="btnTasks"
+                        Content="✅ Tasks"
+                        Style="{StaticResource CypherButton}"
+                        Margin="0,0,6,0"
+                        Click="btnTasks_Click"/>
+
+                <!-- Part 3 - activity log button - shows log in chat -->
+                <Button x:Name="btnActivityLog"
+                        Content="📜 Activity Log"
+                        Style="{StaticResource CypherButton}"
+                        Margin="0,0,6,0"
+                        Click="btnActivityLog_Click"/>
+
+                <!-- Part 3 - quiz button - opens the QuizWindow -->
+                <Button x:Name="btnQuiz"
+                        Content="🎯 Quiz"
+                        Style="{StaticResource CypherButton}"
+                        Margin="0,0,0,0"
+                        Click="btnQuiz_Click"/>
+
+            </StackPanel>
+
+            <!-- input area -->
+            <Grid Grid.Row="3" Margin="10,8,10,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- input textbox -->
+                <TextBox x:Name="txtInput"
+                         Grid.Column="0"
+                         FontFamily="Courier New"
+                         FontSize="13"
+                         Background="#1a0033"
+                         Foreground="#ff66ff"
+                         BorderBrush="#cc00ff"
+                         BorderThickness="1"
+                         Padding="12,8"
+                         CaretBrush="#ff66ff"
+                         KeyDown="txtInput_KeyDown"/>
+
+                <!-- send button -->
+                <Button x:Name="btnSend"
+                        Grid.Column="1"
+                        Content="SEND ➤"
+                        Margin="8,0,0,0"
+                        Style="{StaticResource SendButton}"
+                        Click="btnSend_Click"/>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+</Window>

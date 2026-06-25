@@ -1,0 +1,377 @@
+﻿<Window x:Class="CyberChatbot__Part2.TaskWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CYPHER - Task Assistant"
+        Height="680" Width="820"
+        WindowStartupLocation="CenterScreen"
+        Background="#0d0d0d"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+
+        <!-- main button style - matches CYPHER purple theme -->
+        <Style x:Key="CypherButton" TargetType="Button">
+            <Setter Property="FontFamily" Value="Courier New"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="#2d0050"/>
+            <Setter Property="Foreground" Value="#ff66ff"/>
+            <Setter Property="BorderBrush" Value="#cc00ff"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="35"/>
+        </Style>
+
+        <!-- action button style - purple filled -->
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="FontFamily" Value="Courier New"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="#cc00ff"/>
+            <Setter Property="Foreground" Value="#0d0d0d"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="35"/>
+        </Style>
+
+        <!-- textbox style - matching the chat input style -->
+        <Style x:Key="CypherTextBox" TargetType="TextBox">
+            <Setter Property="FontFamily" Value="Courier New"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Background" Value="#1a0033"/>
+            <Setter Property="Foreground" Value="#ff66ff"/>
+            <Setter Property="BorderBrush" Value="#cc00ff"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="#ff66ff"/>
+            <Setter Property="Padding" Value="8,6"/>
+        </Style>
+
+        <!-- label style -->
+        <Style x:Key="CypherLabel" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Courier New"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#cc00ff"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+
+    </Window.Resources>
+
+    <!-- gradient background matching main window -->
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#0d0d0d" Offset="0"/>
+                <GradientStop Color="#1a0033" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <!-- header row -->
+            <RowDefinition Height="60"/>
+            <!-- main content row -->
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ==================== HEADER ==================== -->
+        <Border Grid.Row="0"
+                Background="#1a0033"
+                BorderBrush="#cc00ff"
+                BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Center"
+                        Margin="20,0,0,0">
+
+                <!-- task icon -->
+                <TextBlock Text="📋"
+                           FontSize="22"
+                           VerticalAlignment="Center"
+                           Margin="0,0,12,0"/>
+
+                <!-- header title text -->
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="CYPHER - TASK ASSISTANT"
+                               FontFamily="Courier New"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="#cc00ff"/>
+                    <TextBlock Text="Manage your cybersecurity tasks"
+                               FontFamily="Courier New"
+                               FontSize="11"
+                               Foreground="#ff66ff"/>
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
+        <Grid Grid.Row="1" Margin="20">
+
+            <Grid.ColumnDefinitions>
+                <!-- left side - add task form -->
+                <ColumnDefinition Width="320"/>
+                <!-- spacing column -->
+                <ColumnDefinition Width="16"/>
+                <!-- right side - task list -->
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ========== LEFT PANEL - ADD TASK FORM ========== -->
+            <Border Grid.Column="0"
+                    Background="#140026"
+                    BorderBrush="#cc00ff"
+                    BorderThickness="1"
+                    CornerRadius="4"
+                    Padding="16">
+
+                <StackPanel>
+
+                    <!-- form heading -->
+                    <TextBlock Text="[ ADD NEW TASK ]"
+                               FontFamily="Courier New"
+                               FontSize="13"
+                               FontWeight="Bold"
+                               Foreground="#cc00ff"
+                               Margin="0,0,0,16"/>
+
+                    <!-- task title label and input -->
+                    <TextBlock Text="Task Title:"
+                               Style="{StaticResource CypherLabel}"/>
+                    <TextBox x:Name="txtTaskTitle"
+                             Style="{StaticResource CypherTextBox}"
+                             Height="36"
+                             Margin="0,0,0,12"/>
+
+                    <!-- task description label and input -->
+                    <TextBlock Text="Description:"
+                               Style="{StaticResource CypherLabel}"/>
+                    <TextBox x:Name="txtTaskDesc"
+                             Style="{StaticResource CypherTextBox}"
+                             Height="80"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"
+                             Margin="0,0,0,12"/>
+
+                    <!-- reminder checkbox -->
+                    <CheckBox x:Name="chkReminder"
+                              Content="Set a Reminder"
+                              FontFamily="Courier New"
+                              FontSize="12"
+                              Foreground="#ff66ff"
+                              Margin="0,0,0,8"
+                              Checked="chkReminder_Checked"
+                              Unchecked="chkReminder_Unchecked"/>
+
+                    <!-- reminder date section - hidden until checkbox ticked -->
+                    <StackPanel x:Name="reminderPanel" Visibility="Collapsed">
+
+                        <!-- reminder date label -->
+                        <TextBlock Text="Reminder Date:"
+                                   Style="{StaticResource CypherLabel}"
+                                   Margin="0,4,0,4"/>
+
+                        <!-- date picker for reminder -->
+                        <DatePicker x:Name="dpReminder"
+                                    FontFamily="Courier New"
+                                    FontSize="12"
+                                    Background="#1a0033"
+                                    Foreground="#ff66ff"
+                                    BorderBrush="#cc00ff"
+                                    BorderThickness="1"
+                                    Height="36"
+                                    Margin="0,0,0,8"
+                                    SelectedDateChanged="dpReminder_SelectedDateChanged"/>
+
+                        <!-- quick reminder buttons -->
+                        <TextBlock Text="Quick Set:"
+                                   Style="{StaticResource CypherLabel}"
+                                   Margin="0,4,0,4"/>
+
+                        <WrapPanel Margin="0,0,0,8">
+
+                            <!-- quick reminder - 1 day -->
+                            <Button Content="Tomorrow"
+                                    Style="{StaticResource CypherButton}"
+                                    Margin="0,0,4,4"
+                                    Click="btnRemind1Day_Click"/>
+
+                            <!-- quick reminder - 3 days -->
+                            <Button Content="3 Days"
+                                    Style="{StaticResource CypherButton}"
+                                    Margin="0,0,4,4"
+                                    Click="btnRemind3Days_Click"/>
+
+                            <!-- quick reminder - 7 days -->
+                            <Button Content="7 Days"
+                                    Style="{StaticResource CypherButton}"
+                                    Margin="0,0,4,4"
+                                    Click="btnRemind7Days_Click"/>
+
+                        </WrapPanel>
+
+                        <!-- reminder date display label -->
+                        <TextBlock x:Name="txtReminderDisplay"
+                                   Text=""
+                                   FontFamily="Courier New"
+                                   FontSize="11"
+                                   Foreground="#00ff99"
+                                   Margin="0,0,0,8"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+                    <!-- spacer -->
+                    <Separator Background="#cc00ff" Opacity="0.3" Margin="0,8,0,12"/>
+
+                    <!-- add task button -->
+                    <Button x:Name="btnAddTask"
+                            Content="+ ADD TASK"
+                            Style="{StaticResource ActionButton}"
+                            Margin="0,0,0,8"
+                            Click="btnAddTask_Click"/>
+
+                    <!-- status message label -->
+                    <TextBlock x:Name="txtFormStatus"
+                               Text=""
+                               FontFamily="Courier New"
+                               FontSize="11"
+                               Foreground="#00ff99"
+                               TextWrapping="Wrap"
+                               Margin="0,4,0,0"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- ========== RIGHT PANEL - TASK LIST ========== -->
+            <Border Grid.Column="2"
+                    Background="#140026"
+                    BorderBrush="#cc00ff"
+                    BorderThickness="1"
+                    CornerRadius="4"
+                    Padding="16">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <!-- heading row -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- task list row -->
+                        <RowDefinition Height="*"/>
+                        <!-- action buttons row -->
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- list heading -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+
+                        <TextBlock Text="[ YOUR TASKS ]"
+                                   FontFamily="Courier New"
+                                   FontSize="13"
+                                   FontWeight="Bold"
+                                   Foreground="#cc00ff"/>
+
+                        <!-- task count label -->
+                        <TextBlock x:Name="txtTaskCount"
+                                   Text=" (0)"
+                                   FontFamily="Courier New"
+                                   FontSize="13"
+                                   Foreground="#ff66ff"/>
+
+                    </StackPanel>
+
+                    <!-- task list box -->
+                    <ListBox x:Name="lstTasks"
+                             Grid.Row="1"
+                             Background="#0d0d0d"
+                             BorderBrush="#cc00ff"
+                             BorderThickness="1"
+                             Foreground="#ff66ff"
+                             FontFamily="Courier New"
+                             FontSize="12"
+                             Padding="4"
+                             SelectionChanged="lstTasks_SelectionChanged">
+
+                        <!-- style for each list item -->
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding" Value="8,6"/>
+                                <Setter Property="Margin" Value="0,2,0,2"/>
+                                <Setter Property="Background" Value="#1a0033"/>
+                                <Setter Property="Foreground" Value="#ff66ff"/>
+                                <Setter Property="BorderBrush" Value="#4a0080"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                <Style.Triggers>
+                                    <!-- highlight selected item -->
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#4a0080"/>
+                                        <Setter Property="Foreground" Value="#ffffff"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+
+                    </ListBox>
+
+                    <!-- action buttons for selected task -->
+                    <StackPanel Grid.Row="2" Margin="0,12,0,0">
+
+                        <!-- selected task info -->
+                        <TextBlock x:Name="txtSelectedTask"
+                                   Text="Select a task to manage it"
+                                   FontFamily="Courier New"
+                                   FontSize="11"
+                                   Foreground="#cc00ff"
+                                   Margin="0,0,0,8"
+                                   TextWrapping="Wrap"/>
+
+                        <!-- buttons in a row -->
+                        <StackPanel Orientation="Horizontal">
+
+                            <!-- mark complete button -->
+                            <Button x:Name="btnComplete"
+                                    Content="✔ Mark Complete"
+                                    Style="{StaticResource CypherButton}"
+                                    IsEnabled="False"
+                                    Margin="0,0,8,0"
+                                    Click="btnComplete_Click"/>
+
+                            <!-- delete task button -->
+                            <Button x:Name="btnDelete"
+                                    Content="🗑 Delete Task"
+                                    Style="{StaticResource CypherButton}"
+                                    IsEnabled="False"
+                                    Margin="0,0,8,0"
+                                    Click="btnDelete_Click"/>
+
+                            <!-- refresh list button -->
+                            <Button x:Name="btnRefresh"
+                                    Content="🔄 Refresh"
+                                    Style="{StaticResource CypherButton}"
+                                    Click="btnRefresh_Click"/>
+
+                        </StackPanel>
+
+                        <!-- action status message -->
+                        <TextBlock x:Name="txtActionStatus"
+                                   Text=""
+                                   FontFamily="Courier New"
+                                   FontSize="11"
+                                   Foreground="#00ff99"
+                                   Margin="0,8,0,0"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</Window>
+

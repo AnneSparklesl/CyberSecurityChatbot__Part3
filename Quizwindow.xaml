@@ -1,0 +1,338 @@
+﻿<Window x:Class="CyberChatbot__Part2.QuizWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CYPHER - Cybersecurity Quiz"
+        Height="620" Width="750"
+        WindowStartupLocation="CenterScreen"
+        Background="#0d0d0d"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+
+        <!-- main button style - matches CYPHER purple theme -->
+        <Style x:Key="CypherButton" TargetType="Button">
+            <Setter Property="FontFamily" Value="Courier New"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="#2d0050"/>
+            <Setter Property="Foreground" Value="#ff66ff"/>
+            <Setter Property="BorderBrush" Value="#cc00ff"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="40"/>
+        </Style>
+
+        <!-- answer option button style -->
+        <Style x:Key="AnswerButton" TargetType="Button">
+            <Setter Property="FontFamily" Value="Courier New"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Background" Value="#1a0033"/>
+            <Setter Property="Foreground" Value="#ff66ff"/>
+            <Setter Property="BorderBrush" Value="#cc00ff"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
+            <Setter Property="Height" Value="Auto"/>
+            <Setter Property="MinHeight" Value="42"/>
+        </Style>
+
+        <!-- action button style - filled purple -->
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="FontFamily" Value="Courier New"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="#cc00ff"/>
+            <Setter Property="Foreground" Value="#0d0d0d"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="42"/>
+        </Style>
+
+    </Window.Resources>
+
+    <!-- gradient background matching main window -->
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#0d0d0d" Offset="0"/>
+                <GradientStop Color="#1a0033" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <!-- header row -->
+            <RowDefinition Height="60"/>
+            <!-- main content row -->
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ==================== HEADER ==================== -->
+        <Border Grid.Row="0"
+                Background="#1a0033"
+                BorderBrush="#cc00ff"
+                BorderThickness="0,0,0,1">
+            <Grid Margin="20,0,20,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- left side - title -->
+                <StackPanel Grid.Column="0"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+
+                    <TextBlock Text="🎯"
+                               FontSize="22"
+                               VerticalAlignment="Center"
+                               Margin="0,0,12,0"/>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="CYPHER - CYBERSECURITY QUIZ"
+                                   FontFamily="Courier New"
+                                   FontSize="15"
+                                   FontWeight="Bold"
+                                   Foreground="#cc00ff"/>
+                        <TextBlock Text="Test your cybersecurity knowledge!"
+                                   FontFamily="Courier New"
+                                   FontSize="11"
+                                   Foreground="#ff66ff"/>
+                    </StackPanel>
+
+                </StackPanel>
+
+                <!-- right side - score display -->
+                <StackPanel Grid.Column="1"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Right">
+
+                    <TextBlock x:Name="txtScore"
+                               Text="Score: 0 / 0"
+                               FontFamily="Courier New"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               Foreground="#00ff99"
+                               HorizontalAlignment="Right"/>
+
+                    <TextBlock x:Name="txtQuestionNumber"
+                               Text="Question 1 of 12"
+                               FontFamily="Courier New"
+                               FontSize="11"
+                               Foreground="#ff66ff"
+                               HorizontalAlignment="Right"/>
+
+                </StackPanel>
+
+            </Grid>
+        </Border>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
+        <Grid Grid.Row="1" Margin="24,16,24,16">
+
+            <Grid.RowDefinitions>
+                <!-- progress bar row -->
+                <RowDefinition Height="12"/>
+                <!-- question panel row -->
+                <RowDefinition Height="*"/>
+                <!-- feedback panel row -->
+                <RowDefinition Height="Auto"/>
+                <!-- navigation buttons row -->
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- progress bar -->
+            <Border Grid.Row="0"
+                    Background="#1a0033"
+                    BorderBrush="#4a0080"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Margin="0,0,0,12">
+                <Border x:Name="progressBar"
+                        Background="#cc00ff"
+                        CornerRadius="6"
+                        HorizontalAlignment="Left"
+                        Width="0"/>
+            </Border>
+
+            <!-- ========== QUESTION PANEL ========== -->
+            <!-- shown during the quiz -->
+            <Border x:Name="questionPanel"
+                    Grid.Row="1"
+                    Background="#140026"
+                    BorderBrush="#cc00ff"
+                    BorderThickness="1"
+                    CornerRadius="4"
+                    Padding="20"
+                    Margin="0,0,0,12">
+
+                <StackPanel>
+
+                    <!-- question type badge -->
+                    <TextBlock x:Name="txtQuestionType"
+                               Text="MULTIPLE CHOICE"
+                               FontFamily="Courier New"
+                               FontSize="10"
+                               Foreground="#4a0080"
+                               Background="#cc00ff"
+                               Padding="6,2"
+                               HorizontalAlignment="Left"
+                               Margin="0,0,0,12"/>
+
+                    <!-- question text -->
+                    <TextBlock x:Name="txtQuestion"
+                               Text=""
+                               FontFamily="Courier New"
+                               FontSize="13"
+                               Foreground="#ffffff"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,20"/>
+
+                    <!-- answer option buttons - shown for multiple choice -->
+                    <Button x:Name="btnOptionA"
+                            Style="{StaticResource AnswerButton}"
+                            Margin="0,0,0,8"
+                            Click="btnOption_Click"
+                            Tag="A"/>
+
+                    <Button x:Name="btnOptionB"
+                            Style="{StaticResource AnswerButton}"
+                            Margin="0,0,0,8"
+                            Click="btnOption_Click"
+                            Tag="B"/>
+
+                    <Button x:Name="btnOptionC"
+                            Style="{StaticResource AnswerButton}"
+                            Margin="0,0,0,8"
+                            Click="btnOption_Click"
+                            Tag="C"/>
+
+                    <Button x:Name="btnOptionD"
+                            Style="{StaticResource AnswerButton}"
+                            Margin="0,0,0,0"
+                            Click="btnOption_Click"
+                            Tag="D"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- ========== FEEDBACK PANEL ========== -->
+            <!-- shown after each answer -->
+            <Border x:Name="feedbackPanel"
+                    Grid.Row="2"
+                    Background="#140026"
+                    BorderBrush="#cc00ff"
+                    BorderThickness="1"
+                    CornerRadius="4"
+                    Padding="16,12"
+                    Margin="0,0,0,12"
+                    Visibility="Collapsed">
+
+                <StackPanel>
+
+                    <!-- correct or wrong icon and text -->
+                    <TextBlock x:Name="txtFeedbackResult"
+                               Text=""
+                               FontFamily="Courier New"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               Foreground="#00ff99"
+                               Margin="0,0,0,6"/>
+
+                    <!-- explanation text -->
+                    <TextBlock x:Name="txtFeedbackExplanation"
+                               Text=""
+                               FontFamily="Courier New"
+                               FontSize="12"
+                               Foreground="#ff66ff"
+                               TextWrapping="Wrap"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- ========== RESULTS PANEL ========== -->
+            <!-- shown at the end of the quiz -->
+            <Border x:Name="resultsPanel"
+                    Grid.Row="1"
+                    Background="#140026"
+                    BorderBrush="#cc00ff"
+                    BorderThickness="1"
+                    CornerRadius="4"
+                    Padding="30"
+                    Margin="0,0,0,12"
+                    Visibility="Collapsed">
+
+                <StackPanel HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                    <!-- trophy icon -->
+                    <TextBlock Text="🏆"
+                               FontSize="48"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,16"/>
+
+                    <!-- quiz complete heading -->
+                    <TextBlock Text="QUIZ COMPLETE!"
+                               FontFamily="Courier New"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="#cc00ff"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,12"/>
+
+                    <!-- final score -->
+                    <TextBlock x:Name="txtFinalScore"
+                               Text=""
+                               FontFamily="Courier New"
+                               FontSize="16"
+                               Foreground="#00ff99"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,16"/>
+
+                    <!-- result feedback message -->
+                    <TextBlock x:Name="txtResultMessage"
+                               Text=""
+                               FontFamily="Courier New"
+                               FontSize="13"
+                               Foreground="#ff66ff"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,24"/>
+
+                    <!-- play again button -->
+                    <Button x:Name="btnPlayAgain"
+                            Content="▶ PLAY AGAIN"
+                            Style="{StaticResource ActionButton}"
+                            HorizontalAlignment="Center"
+                            Click="btnPlayAgain_Click"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- ==================== NAVIGATION BUTTONS ==================== -->
+            <StackPanel Grid.Row="3"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+
+                <!-- next question button -->
+                <Button x:Name="btnNext"
+                        Content="NEXT ➤"
+                        Style="{StaticResource ActionButton}"
+                        IsEnabled="False"
+                        Click="btnNext_Click"/>
+
+            </StackPanel>
+
+        </Grid>
+
+    </Grid>
+
+</Window>
+
